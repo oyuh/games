@@ -2716,6 +2716,12 @@ app.post("/api/zero/mutate", async (c) => {
             // deadlocks the pool once every connection is held by a mutation.
             const db = tx.dbTransaction.wrappedTransaction;
             await assertAllowedSessionNameMutation(name, normalizedArgs, db);
+            // Mutators read a whole game row, change it and write it back, so
+            // two at once on one game would each drop the other's move. Held
+            // until this transaction ends.
+            if (normalizedArgs != null && typeof normalizedArgs === "object" && "gameId" in normalizedArgs) {
+              await db.execute(sql`select pg_advisory_xact_lock(hashtextextended(${String(normalizedArgs.gameId)}, 0))`);
+            }
             const mutator = mustGetMutator(mutators, name);
             return mutator.fn({
               args: normalizedArgs,

@@ -38,11 +38,12 @@ test("three players play a full round and only the imposter is kept from the wor
   }
   await expect(players[imp]!.getByText(word!, { exact: true })).toHaveCount(0);
 
-  // Clues from everyone move the room to voting.
+  // Clues from everyone move the room to voting. Sent together, because a
+  // clue used to overwrite another that was being saved at the same time.
   for (const [i, page] of players.entries()) {
     await page.getByRole("textbox", { name: "Your clue" }).fill(["fluffy", "stripes", "claws"][i]!);
-    await page.getByRole("button", { name: "Lock it in" }).click();
   }
+  await Promise.all(players.map((page) => page.getByRole("button", { name: "Lock it in" }).click()));
   for (const page of players) await expect(page.getByRole("radiogroup", { name: "Your vote" })).toBeVisible();
 
   // Everyone else votes out the imposter; the imposter votes for someone else.
