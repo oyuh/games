@@ -597,7 +597,7 @@ If Railway autodeploys from GitHub, turn on Wait for CI in the service settings.
 
 ### Railway Zero cache
 
-Deploy the Zero cache as its own service from the Docker Hub image `rocicorp/zero:1.9.0`, which matches the workspace's `@rocicorp/zero`. Leave the start command empty, since the image's entrypoint starts zero-cache. A `bunx` or `npx` start command fails because the image only ships Node.
+Deploy the Zero cache as its own service from the Docker Hub image `rocicorp/zero:1.12.0`, which matches the workspace's `@rocicorp/zero`. Leave the start command empty, since the image's entrypoint starts zero-cache. A `bunx` or `npx` start command fails because the image only ships Node.
 
 To upgrade, change the image tag in the service's source settings to the new workspace version and redeploy. It uses the variables from [Zero cache](#zero-cache).
 

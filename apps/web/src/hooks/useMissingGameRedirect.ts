@@ -12,7 +12,7 @@ export function useMissingGameRedirect(found: boolean, result: ResultType) {
   const navigate = useNavigate();
 
   useEffect(() => {
-    if (found || result === "unknown") return;
+    if (found || result === "unknown" || result === "cached") return;
     showDedupedToast("Couldn't find that game", "info");
     navigate("/", { replace: true });
   }, [found, result, navigate]);
